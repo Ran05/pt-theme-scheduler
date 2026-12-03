@@ -1,0 +1,51 @@
+
+body {
+    background-color: #f5f7fb;
+    color: #253047;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.card {
+    border-radius: 14px;
+}
+
+.form-control,
+.form-select {
+    min-height: 45px;
+    border-radius: 8px;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+#calendar {
+    max-width: 100%;
+}
+
+.fc-event {
+    cursor: pointer;
+    padding: 3px;
+    border-radius: 4px;
+}
+
+.fc .fc-toolbar-title {
+    font-size: 1.25rem;
+}
+
+@media (max-width: 576px) {
+    .fc .fc-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 1rem;
+    }
+}
