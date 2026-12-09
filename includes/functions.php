@@ -1,5 +1,8 @@
 <?php
-
+// Magsimula ng session para gumana ang $_SESSION sa index.php at dito sa functions.php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once __DIR__ . '/../config/config.php';
 
 function e($value): string {
