@@ -103,12 +103,29 @@ try {
         throw new Exception('Invalid song selection.');
     }
 
-    // Re-check availability inside transaction.
-    if (!isThemeAvailable($pdo, $themeId, $date)) {
-        throw new Exception(
-            'This theme is already reserved within the six-month period.'
-        );
-    }
+   // Check if date is already booked.
+$dateCheck = $pdo->prepare("
+    SELECT id
+    FROM schedules
+    WHERE talk_date = ?
+      AND status = 'active'
+    LIMIT 1
+");
+
+$dateCheck->execute([$date]);
+
+if ($dateCheck->fetch()) {
+    throw new Exception(
+        'This date is already reserved by another Speaker. Please choose another date. Thank you!'
+    );
+}
+
+// Re-check theme availability.
+if (!isThemeAvailable($pdo, $themeId, $date)) {
+    throw new Exception(
+        'This theme is already reserved within the six-month period.'
+    );
+}
 
     $insert = $pdo->prepare("
         INSERT INTO schedules
