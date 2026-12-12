@@ -116,22 +116,39 @@ $dateCheck->execute([$date]);
 
 if ($dateCheck->fetch()) {
     throw new Exception(
-        'This date is already reserved by another Speaker. Please choose another date. Thank you!'
+        'May naka-schedule nang Public Talk para sa petsang ito. Pakisuyo i-double check ang schedule na naka-assign sa iyo o makipag-ugnayan sa PT Coordinator. Thank you!'
     );
 }
 
-// Re-check theme availability.
+// Re-check availability inside transaction.
 if (!isThemeAvailable($pdo, $themeId, $date)) {
     throw new Exception(
         'This theme is already reserved within the six-month period.'
     );
 }
 
-    $insert = $pdo->prepare("
-        INSERT INTO schedules
-        (person_name, theme_id, song_id, talk_date)
-        VALUES (?, ?, ?, ?)
-    ");
+// Check if date already has a speaker assigned.
+$dateCheck = $pdo->prepare("
+    SELECT id
+    FROM schedules
+    WHERE talk_date = ?
+      AND status = 'active'
+    LIMIT 1
+");
+
+$dateCheck->execute([$date]);
+
+if ($dateCheck->fetch()) {
+    throw new Exception(
+        'May naka-schedule nang Public Talk para sa petsang ito. Pakisuyo i-double check ang schedule na naka-assign sa iyo o makipag-ugnayan sa PT Coordinator.'
+    );
+}
+
+$insert = $pdo->prepare("
+    INSERT INTO schedules
+    (person_name, theme_id, song_id, talk_date)
+    VALUES (?, ?, ?, ?)
+");
 
     $insert->execute([
         $name,
@@ -154,8 +171,7 @@ if (!isThemeAvailable($pdo, $themeId, $date)) {
 
     error_log($e->getMessage());
 
-    $_SESSION['flash'] =
-        'Unable to submit schedule. Please check availability and try again.';
+   $_SESSION['flash'] = $e->getMessage();
 }
 
 header('Location: index.php');
