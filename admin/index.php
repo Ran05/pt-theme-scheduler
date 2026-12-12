@@ -179,13 +179,23 @@ $songs = $pdo->query("
     SELECT * FROM songs ORDER BY song_number
 ")->fetchAll();
 
+// $schedules = $pdo->query("
+//     SELECT s.*, t.theme_name, so.song_number
+//     FROM schedules s
+//     JOIN themes t ON t.id = s.theme_id
+//     JOIN songs so ON so.id = s.song_id
+//     ORDER BY s.talk_date DESC
+// ")->fetchAll();
+
+
 $schedules = $pdo->query("
     SELECT s.*, t.theme_name, so.song_number
     FROM schedules s
     JOIN themes t ON t.id = s.theme_id
     JOIN songs so ON so.id = s.song_id
-    ORDER BY s.talk_date DESC
+    ORDER BY s.talk_date ASC, s.id ASC
 ")->fetchAll();
+
 
 $message = $_SESSION['admin_message'] ?? '';
 unset($_SESSION['admin_message']);
