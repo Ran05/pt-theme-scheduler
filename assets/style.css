@@ -49,3 +49,26 @@ body {
         font-size: 1rem;
     }
 }
+
+
+/* for mobile responsive ng calendar */
+
+@media (max-width: 768px) {
+
+    .fc .fc-toolbar {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .fc-header-toolbar {
+        margin-bottom: 20px;
+    }
+
+}
