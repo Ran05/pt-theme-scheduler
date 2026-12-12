@@ -1,8 +1,8 @@
 <?php
 // ini_set('display_errors', 1);
 // ini_set('display_startup_errors', 1);
-// error_reporting(E_ALL);
-require_once __DIR__ . '/includes/functions.php';
+// error_reporting(E_ALL); //error log
+require_once __DIR__ . '/includes/functions.php'; 
 
 $today = date('Y-m-d');
 $themes = getAvailableThemes($pdo, $today);
@@ -101,7 +101,7 @@ id="theme_id"
 class="form-select"
 required>
 
-<option value="">Select a date first</option>
+<option value="">Please Select Public Talk Theme</option>
 
 <?php foreach ($themes as $theme): ?>
 <option value="<?= (int)$theme['id'] ?>">
