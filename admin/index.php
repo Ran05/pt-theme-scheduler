@@ -346,7 +346,7 @@ Logout
 
 <?php foreach ($schedules as $s): ?>
 <tr>
-<td><?= e($s['talk_date']) ?></td>
+<td><?= date('M j, Y', strtotime($s['talk_date'])) ?></td>
 <td><?= e($s['person_name']) ?></td>
 <td><?= e($s['theme_name']) ?></td>
 <td><?= (int)$s['song_number'] ?></td>

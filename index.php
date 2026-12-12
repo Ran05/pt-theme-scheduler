@@ -36,7 +36,7 @@ unset($_SESSION['flash']);
 <nav class="navbar navbar-dark bg-primary">
 <div class="container">
 <a class="navbar-brand" href="index.php">
-<?= e(APP_NAME) ?>
+<h5>Iba Congregation Talk Theme Scheduler</h5>
 </a>
 
 <a href="calendar.php" class="btn btn-light btn-sm">
