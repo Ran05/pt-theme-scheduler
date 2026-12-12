@@ -60,6 +60,33 @@ function isThemeAvailable(
     return (int)$stmt->fetchColumn() === 0;
 }
 
+// function getAvailableThemes(
+//     PDO $pdo,
+//     string $talkDate
+// ): array {
+
+//     $stmt = $pdo->prepare("
+//         SELECT t.id, t.theme_name
+//         FROM themes t
+//         WHERE t.is_active = 1
+//         AND NOT EXISTS (
+//             SELECT 1
+//             FROM schedules s
+//             WHERE s.theme_id = t.id
+//               AND s.status = 'active'
+//               AND s.talk_date > DATE_SUB(?, INTERVAL 6 MONTH)
+//               AND s.talk_date < DATE_ADD(?, INTERVAL 6 MONTH)
+//         )
+//         ORDER BY t.theme_name ASC
+//     ");
+
+//     $stmt->execute([$talkDate, $talkDate]);
+
+//     return $stmt->fetchAll();
+// }
+
+
+
 function getAvailableThemes(
     PDO $pdo,
     string $talkDate
@@ -77,7 +104,12 @@ function getAvailableThemes(
               AND s.talk_date > DATE_SUB(?, INTERVAL 6 MONTH)
               AND s.talk_date < DATE_ADD(?, INTERVAL 6 MONTH)
         )
-        ORDER BY t.theme_name ASC
+        ORDER BY
+            CAST(
+                SUBSTRING_INDEX(t.theme_name, '.', 1)
+                AS UNSIGNED
+            ) ASC,
+            t.theme_name ASC
     ");
 
     $stmt->execute([$talkDate, $talkDate]);
