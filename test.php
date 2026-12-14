@@ -1,5 +1,9 @@
 <?php
 
-phpinfo();
+<?php
+
+require_once 'includes/functions.php';
+
+echo 'test';
 
 ?>

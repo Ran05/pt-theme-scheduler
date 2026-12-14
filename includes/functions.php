@@ -87,34 +87,64 @@ function isThemeAvailable(
 
 
 
-function getAvailableThemes(
+// function getAvailableThemes(
+//     PDO $pdo,
+//     string $talkDate
+// ): array {
+
+//     $stmt = $pdo->prepare("
+//         SELECT t.id, t.theme_name
+//         FROM themes t
+//         WHERE t.is_active = 1
+//         AND NOT EXISTS (
+//             SELECT 1
+//             FROM schedules s
+//             WHERE s.theme_id = t.id
+//               AND s.status = 'active'
+//               AND s.talk_date > DATE_SUB(?, INTERVAL 6 MONTH)
+//               AND s.talk_date < DATE_ADD(?, INTERVAL 6 MONTH)
+//         )
+//         ORDER BY
+//             CAST(
+//                 SUBSTRING_INDEX(t.theme_name, '.', 1)
+//                 AS UNSIGNED
+//             ) ASC,
+//             t.theme_name ASC
+//     ");
+
+//     $stmt->execute([$talkDate, $talkDate]);
+
+//     return $stmt->fetchAll();
+//}
+
+// another function view pa din sa dropdown pero naka disable : para alam ng user na napili na sa loob ng 6 months.
+
+function getThemesForDate(
     PDO $pdo,
     string $talkDate
 ): array {
 
-    $stmt = $pdo->prepare("
-        SELECT t.id, t.theme_name
-        FROM themes t
-        WHERE t.is_active = 1
-        AND NOT EXISTS (
-            SELECT 1
-            FROM schedules s
-            WHERE s.theme_id = t.id
-              AND s.status = 'active'
-              AND s.talk_date > DATE_SUB(?, INTERVAL 6 MONTH)
-              AND s.talk_date < DATE_ADD(?, INTERVAL 6 MONTH)
-        )
-        ORDER BY
-            CAST(
-                SUBSTRING_INDEX(t.theme_name, '.', 1)
-                AS UNSIGNED
-            ) ASC,
-            t.theme_name ASC
+    $stmt = $pdo->query("
+        SELECT
+            id,
+            theme_name
+        FROM themes
+        WHERE is_active = 1
+        ORDER BY theme_name ASC
     ");
 
-    $stmt->execute([$talkDate, $talkDate]);
+    $themes = $stmt->fetchAll();
 
-    return $stmt->fetchAll();
+    foreach ($themes as &$theme) {
+
+        $theme['available'] = isThemeAvailable(
+            $pdo,
+            (int)$theme['id'],
+            $talkDate
+        );
+    }
+
+    return $themes;
 }
 
 function requireAdmin(): void {

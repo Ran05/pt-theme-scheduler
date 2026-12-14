@@ -5,7 +5,8 @@
 require_once __DIR__ . '/includes/functions.php'; 
 
 $today = date('Y-m-d');
-$themes = getAvailableThemes($pdo, $today);
+//$themes = getAvailableThemes($pdo, $today);
+$themes = getThemesForDate($pdo, $today);
 
 $songs = $pdo->query("
     SELECT id, song_number, song_title
@@ -181,12 +182,33 @@ document.getElementById('talk_date')
         themeSelect.innerHTML =
             '<option value="">Select Theme</option>';
 
-        themes.forEach(theme => {
-            const option = document.createElement('option');
-            option.value = theme.id;
-            option.textContent = theme.theme_name;
-            themeSelect.appendChild(option);
-        });
+        // themes.forEach(theme => {
+        //     const option = document.createElement('option');
+        //     option.value = theme.id;
+        //     option.textContent = theme.theme_name;
+        //     themeSelect.appendChild(option);
+        // });
+
+    //ibabato niya ang mga hindi na available na theme sa loob ng 6months 
+    themes.forEach(theme => {
+    const option = document.createElement('option');
+    option.value = theme.id;
+    if (theme.available) {
+         option.textContent =
+         theme.theme_name;
+
+    } else {
+
+        option.textContent =
+            theme.theme_name +
+            ' (Not Available)';
+
+        option.disabled = true;
+    }
+
+    themeSelect.appendChild(option);
+
+});
 
         if (!themes.length) {
             themeSelect.innerHTML =

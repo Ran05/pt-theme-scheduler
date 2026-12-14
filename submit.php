@@ -17,7 +17,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET'
     }
 
     echo json_encode(
-        getAvailableThemes($pdo, $date)
+        // getAvailableThemes($pdo, $date)
+        getThemesForDate($pdo,$date) //update sa new function show availability ng theme
     );
     exit;
 }
