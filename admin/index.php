@@ -242,7 +242,7 @@ $schedules = $pdo->query("
          ON so.id = s.song_id
     LEFT JOIN chairman_schedule cs
          ON cs.talk_date = s.talk_date
-    ORDER BY s.talk_date DESC
+    ORDER BY s.talk_date ASC
 ")->fetchAll();
 
 
@@ -368,6 +368,10 @@ Logout
 
 </div>
 </div>
+
+<div class="card border-0 shadow-sm mt-4">
+    <div class="card-body">
+
 <h5>Assign Chairman</h5>
 
 <form method="POST">
@@ -409,9 +413,10 @@ Logout
     <button class="btn btn-primary">
         Save Chairman
     </button>
-
 </form>
 </div>
+</div>
+
 
 </div>
 
