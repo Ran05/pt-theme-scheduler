@@ -96,6 +96,32 @@ if (!empty($_POST['action'])) {
             ");
             $stmt->execute([(int)$_POST['id']]);
         }
+        // function for adding chairman schedule
+
+        if ($action === 'add_chairman') {
+
+            $chairman = trim(
+                $_POST['chairman_name'] ?? ''
+            );
+
+            $date = $_POST['talk_date'] ?? '';
+
+            $stmt = $pdo->prepare("
+                INSERT INTO chairman_schedule
+                (
+                    chairman_name,
+                    talk_date
+                )
+                VALUES (?, ?)
+                ON DUPLICATE KEY UPDATE
+                    chairman_name = VALUES(chairman_name)
+            ");
+
+            $stmt->execute([
+                $chairman,
+                $date
+            ]);
+        }
 
         $_SESSION['admin_message'] = 'Action completed successfully.';
 
@@ -109,7 +135,12 @@ if (!empty($_POST['action'])) {
 }
 
 if (empty($_SESSION['is_admin'])):
+
+
+
 ?>
+
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -188,12 +219,30 @@ $songs = $pdo->query("
 // ")->fetchAll();
 
 
+// $schedules = $pdo->query("
+//     SELECT s.*, t.theme_name, so.song_number
+//     FROM schedules s
+//     JOIN themes t ON t.id = s.theme_id
+//     JOIN songs so ON so.id = s.song_id
+//     ORDER BY s.talk_date ASC, s.id ASC
+// ")->fetchAll();
+
+
+// add chairman schedule
 $schedules = $pdo->query("
-    SELECT s.*, t.theme_name, so.song_number
+    SELECT
+        s.*,
+        t.theme_name,
+        so.song_number,
+        cs.chairman_name
     FROM schedules s
-    JOIN themes t ON t.id = s.theme_id
-    JOIN songs so ON so.id = s.song_id
-    ORDER BY s.talk_date ASC, s.id ASC
+    JOIN themes t
+         ON t.id = s.theme_id
+    JOIN songs so
+         ON so.id = s.song_id
+    LEFT JOIN chairman_schedule cs
+         ON cs.talk_date = s.talk_date
+    ORDER BY s.talk_date DESC
 ")->fetchAll();
 
 
@@ -319,9 +368,57 @@ Logout
 
 </div>
 </div>
+<h5>Assign Chairman</h5>
+
+<form method="POST">
+
+    <input type="hidden"
+           name="action"
+           value="add_chairman">
+
+    <input type="hidden"
+           name="csrf_token"
+           value="<?= e(csrfToken()) ?>">
+
+    <input type="hidden"
+           name="key"
+           value="<?= e($key) ?>">
+
+    <div class="mb-3">
+
+        <label>Chairman Name</label>
+
+        <input type="text"
+               name="chairman_name"
+               class="form-control"
+               required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Schedule Date</label>
+
+        <input type="date"
+               name="talk_date"
+               class="form-control"
+               required>
+
+    </div>
+
+    <button class="btn btn-primary">
+        Save Chairman
+    </button>
+
+</form>
 </div>
 
 </div>
+
+<!-- form for chairman add schedule -->
+
+
+
 
 <div class="card border-0 shadow-sm mt-4">
 <div class="card-body">
@@ -335,6 +432,7 @@ Logout
 <tr>
 <th>Date</th>
 <th>Speaker</th>
+<th>Chairman</th>
 <th>Theme</th>
 <th>Song</th>
 <th>Status</th>
@@ -348,6 +446,7 @@ Logout
 <tr>
 <td><?= date('M j, Y', strtotime($s['talk_date'])) ?></td>
 <td><?= e($s['person_name']) ?></td>
+<td><?= e($s['chairman_name'] ?? '-') ?></td>
 <td><?= e($s['theme_name']) ?></td>
 <td><?= (int)$s['song_number'] ?></td>
 <td><?= e($s['status']) ?></td>
