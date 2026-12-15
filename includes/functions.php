@@ -124,13 +124,19 @@ function getThemesForDate(
     string $talkDate
 ): array {
 
+//return sa dropdown numeric order. 
     $stmt = $pdo->query("
-        SELECT
-            id,
-            theme_name
-        FROM themes
-        WHERE is_active = 1
-        ORDER BY theme_name ASC
+     SELECT
+        id,
+        theme_name
+    FROM themes
+    WHERE is_active = 1
+    ORDER BY
+        CAST(
+            SUBSTRING_INDEX(theme_name, '.', 1)
+            AS UNSIGNED
+        ) ASC,
+        theme_name ASC
     ");
 
     $themes = $stmt->fetchAll();
