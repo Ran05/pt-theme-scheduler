@@ -73,7 +73,7 @@ name="csrf_token"
 value="<?= e(csrfToken()) ?>">
 
 <div class="mb-3">
-<label class="form-label">Your Name</label>
+<label class="form-label">Ang iyong Pangalan</label>
 
 <input type="text"
 name="person_name"
@@ -83,7 +83,7 @@ required>
 </div>
 
 <div class="mb-3">
-<label class="form-label">Date ng iyong pahayag</label>
+<label class="form-label">Date ng iyong pahayag.</label>
 
 <input type="date"
 name="talk_date"
@@ -95,7 +95,7 @@ required>
 </div>
 
 <div class="mb-3">
-<label class="form-label">Talk Theme</label>
+<label class="form-label">Tema ng Iyong Pahayag</label>
 
 <select name="theme_id"
 id="theme_id"
