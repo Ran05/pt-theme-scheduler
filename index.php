@@ -83,7 +83,7 @@ required>
 </div>
 
 <div class="mb-3">
-<label class="form-label">Talk Date</label>
+<label class="form-label">Date ng iyong pahayag</label>
 
 <input type="date"
 name="talk_date"
