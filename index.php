@@ -34,7 +34,7 @@ unset($_SESSION['flash']);
 
 <body>
 
-<nav class="navbar navbar-dark bg-primary">
+<nav class="navbar">
 <div class="container">
 <a class="navbar-brand" href="index.php">
 <h5>Iba Congregation Talk Theme Scheduler</h5>

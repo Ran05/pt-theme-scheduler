@@ -1,10 +1,13 @@
 
 body {
     background-color: #f5f7fb;
-    color: #253047;
+    color: #04436F;
     font-family: system-ui, -apple-system, sans-serif;
 }
-
+.navbar{
+    background-color: #04436F;
+    color: #FFF;
+}
 .navbar-brand {
     font-weight: 700;
 }
